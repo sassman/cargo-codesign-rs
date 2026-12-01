@@ -11,7 +11,7 @@ fn resolve_root_sign_toml() {
     let (config, path, warnings) = resolve_config(Some(dir.path())).unwrap();
     assert!(config.macos.is_some());
     assert_eq!(path, config_path);
-    assert!(warnings.is_empty());
+    assert_eq!(warnings, Vec::<String>::new());
 }
 
 #[test]
@@ -25,7 +25,7 @@ fn resolve_dot_cargo_sign_toml_fallback() {
     let (config, path, warnings) = resolve_config(Some(dir.path())).unwrap();
     assert!(config.macos.is_some());
     assert_eq!(path, config_path);
-    assert!(warnings.is_empty());
+    assert_eq!(warnings, Vec::<String>::new());
 }
 
 #[test]
@@ -67,5 +67,5 @@ fn resolve_explicit_path_overrides_discovery() {
         cargo_codesign::config::resolve::resolve_config_from_path(&custom_path).unwrap();
     assert!(config.update.is_some());
     assert_eq!(path, custom_path);
-    assert!(warnings.is_empty());
+    assert_eq!(warnings, Vec::<String>::new());
 }
